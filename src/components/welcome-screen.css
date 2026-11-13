@@ -1,0 +1,315 @@
+.astro-welcome {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  color: #f2f4ff;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(93, 73, 157, 0.2), transparent 48%),
+    linear-gradient(180deg, #080a16 0%, #0c1020 56%, #100e19 100%);
+}
+
+.astro-welcome--entering {
+  animation: astro-portal-exit 780ms cubic-bezier(0.72, 0, 0.24, 1) forwards;
+}
+
+.astro-welcome__stars,
+.astro-welcome__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.astro-welcome__stars {
+  opacity: 0.65;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, #fff 45%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 17% 61%, #d4c8ff 45%, transparent 100%),
+    radial-gradient(1px 1px at 31% 11%, #fff 45%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 19%, #fff1d2 45%, transparent 100%),
+    radial-gradient(1px 1px at 89% 68%, #fff 45%, transparent 100%),
+    radial-gradient(1px 1px at 61% 82%, #d4c8ff 45%, transparent 100%);
+  background-size: 100% 100%;
+}
+
+.astro-welcome__glow {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 22, 0.42),
+    transparent 23% 62%,
+    rgba(8, 10, 22, 0.74)
+  );
+}
+
+.astro-welcome__wheel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  height: 100%;
+  min-height: 100%;
+  background: transparent;
+}
+
+.astro-welcome__singularity {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: clamp(132px, 17vw, 218px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.astro-welcome__lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 158%;
+  height: 48%;
+  border: 2px solid rgba(177, 150, 255, 0.35);
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(86, 117, 255, 0.28) 38%,
+    rgba(255, 190, 127, 0.72) 49%,
+    rgba(236, 116, 200, 0.7) 57%,
+    transparent 76%
+  );
+  box-shadow:
+    0 0 20px rgba(123, 105, 255, 0.56),
+    0 0 48px rgba(230, 117, 185, 0.3);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.astro-welcome__disk {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.astro-welcome__disk--back {
+  width: 162%;
+  height: 37%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(98, 125, 255, 0.9) 18%,
+    rgba(255, 225, 175, 0.98) 48%,
+    rgba(255, 132, 177, 0.85) 70%,
+    transparent
+  );
+  filter: blur(13px);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.astro-welcome__disk--front {
+  z-index: 3;
+  width: 148%;
+  height: 24%;
+  border: 2px solid rgba(255, 231, 199, 0.72);
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    rgba(255, 202, 150, 0.78) 33%,
+    rgba(255, 249, 217, 0.98) 49%,
+    rgba(236, 151, 255, 0.76) 68%,
+    transparent 92%
+  );
+  box-shadow: 0 0 14px rgba(255, 211, 157, 0.78);
+  filter: blur(2px);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.astro-welcome__event-horizon {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 53%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(185, 164, 255, 0.45);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 37% 32%, #161528 0%, #03030a 46%, #000 74%);
+  box-shadow:
+    0 0 0 5px rgba(11, 9, 20, 0.75),
+    0 0 21px 8px rgba(119, 102, 255, 0.52),
+    0 0 38px 13px rgba(244, 149, 174, 0.28);
+  transform: translate(-50%, -50%);
+}
+
+.astro-welcome--entering .astro-welcome__singularity {
+  animation: astro-crossing-horizon 780ms cubic-bezier(0.72, 0, 0.24, 1)
+    forwards;
+}
+
+.astro-welcome--entering .astro-welcome__copy,
+.astro-welcome--entering .astro-welcome__wordmark,
+.astro-welcome--entering .astro-welcome__wheel {
+  animation: astro-welcome-fade 540ms ease-in forwards;
+}
+
+.astro-welcome__wordmark {
+  position: absolute;
+  z-index: 5;
+  top: clamp(22px, 4vh, 42px);
+  left: clamp(22px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(242, 244, 255, 0.76);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.astro-welcome__wordmark span:first-child {
+  color: #ffd39d;
+  font-size: 1.1rem;
+}
+
+.astro-welcome__copy {
+  position: absolute;
+  z-index: 5;
+  right: 16px;
+  bottom: clamp(24px, 6vh, 58px);
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.astro-welcome__eyebrow {
+  margin: 0 0 9px;
+  color: rgba(211, 205, 235, 0.68);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
+.astro-welcome__copy h1 {
+  margin: 0;
+  color: #f4f1ff;
+  font-family: "Segoe UI", Inter, sans-serif;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 24px rgba(4, 5, 13, 0.85);
+}
+
+.astro-welcome__enter {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 18px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 220, 178, 0.5);
+  border-radius: 999px;
+  background: rgba(18, 18, 34, 0.76);
+  box-shadow: 0 0 28px rgba(208, 154, 255, 0.13);
+  color: #fff8ec;
+  font-size: 0.87rem;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+  pointer-events: auto;
+}
+
+.astro-welcome__enter:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 220, 178, 0.9);
+  background: rgba(39, 31, 53, 0.9);
+}
+
+.astro-welcome__enter:focus-visible {
+  outline: 2px solid #ffd39d;
+  outline-offset: 4px;
+}
+
+.astro-welcome__enter span {
+  color: #ffd39d;
+  font-size: 1.05rem;
+}
+
+.astro-welcome__hint {
+  margin: 10px 0 0;
+  color: rgba(215, 214, 232, 0.58);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .astro-welcome {
+    min-height: 480px;
+  }
+
+  .astro-welcome__wordmark {
+    top: 20px;
+    left: 19px;
+    font-size: 0.59rem;
+  }
+
+  .astro-welcome__copy {
+    bottom: 24px;
+  }
+
+  .astro-welcome__eyebrow {
+    font-size: 0.52rem;
+  }
+
+  .astro-welcome__copy h1 {
+    max-width: 330px;
+    font-size: clamp(1.18rem, 6vw, 1.55rem);
+  }
+
+  .astro-welcome__enter {
+    min-height: 42px;
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-welcome__enter,
+  .astro-welcome--entering,
+  .astro-welcome--entering .astro-welcome__singularity,
+  .astro-welcome--entering .astro-welcome__copy,
+  .astro-welcome--entering .astro-welcome__wordmark,
+  .astro-welcome--entering .astro-welcome__wheel {
+    transition: none;
+    animation-duration: 1ms;
+  }
+}
+
+@keyframes astro-crossing-horizon {
+  to {
+    transform: translate(-50%, -50%) scale(24);
+  }
+}
+
+@keyframes astro-welcome-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes astro-portal-exit {
+  0%,
+  55% {
+    background-color: #080a16;
+  }
+  100% {
+    background-color: #000;
+  }
+}

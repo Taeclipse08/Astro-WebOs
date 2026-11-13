@@ -1,0 +1,38 @@
+.works-wheel__index {
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.works-wheel__index-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.works-wheel__index-button:hover {
+  color: #fff;
+}
+
+.works-wheel__index-button:focus-visible {
+  border-radius: 3px;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.works-wheel-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.works-wheel-card:focus-visible {
+  outline: 2px solid #ffd39d;
+  outline-offset: 4px;
+}
