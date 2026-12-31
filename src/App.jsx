@@ -276,7 +276,7 @@ function App() {
     <>
       <audio
         ref={audioRef}
-        src="/audio/interstellar.mp3"
+        src={`${import.meta.env.BASE_URL}audio/interstellar.mp3`}
         preload="auto"
         loop
         onTimeUpdate={(event) => setAudioProgress(event.currentTarget.currentTime)}
